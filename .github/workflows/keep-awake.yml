@@ -1,0 +1,29 @@
+# Supabase pauses a free project after about a week with too little use.
+# This reads one word from the table "awake" a few times every day, with the public key that is in the web app anyway.
+# That key can't read anyone's places.
+# GitHub stops scheduled jobs in a public repository after 60 days without a new commit. Every new web version counts.
+name: Keep the database awake
+on:
+  schedule:
+    - cron: '17 5 * * *'
+    - cron: '43 16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: |
+          URL=$(grep -oE "https://[a-z]{20}\.supabase\.co" main.dart.js | head -1)
+          KEY=$(grep -oE "sb_publishable_[A-Za-z0-9_-]+" main.dart.js | head -1)
+          for q in 'awake?select=word' 'awake?select=id' 'awake?select=id,word'; do
+            code=$(curl -sS --retry 4 --retry-all-errors --retry-delay 10 -o answer.json -w '%{http_code}' -H "apikey: $KEY" "$URL/rest/v1/$q")
+            echo "$q: $code, $(wc -c < answer.json) bytes"
+            # Any other answer means the database didn't get the question. GitHub then sends an email.
+            [ "$code" = 200 ] || { cat answer.json; exit 1; }
+            sleep 5
+          done
