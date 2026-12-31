@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- Where someone lets Claude into their My table, and ends it. See docs/DATABASE.md, "The Claude connector".
+     tool/build_web.ps1 copies this folder into the web version, so it lands at /mytable-web/claude/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://vijshsopvdkyzicdwfmv.supabase.co; base-uri 'none'; form-action 'none'">
+<title>My table and Claude</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="page.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<main>
+  <img class="snail" src="../assets/assets/snail.svg" alt="" width="84" height="84">
+  <div id="page" aria-live="polite"><p>One moment…</p></div>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+</body>
+</html>
